@@ -1,0 +1,14 @@
+{
+  "text": "补交",
+  "subject": "preview-operator",
+  "center": "beacon-campus",
+  "at": "2030-06-05T14:00:00Z",
+  "facts": {
+    "exam_type": "building-tech",
+    "candidate_track": "ordinary",
+    "phase": "supplement"
+  },
+  "limit": 3,
+  "request_id": "desk-preview",
+  "conversation": "cross-shift-review"
+}

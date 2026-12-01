@@ -1,0 +1,140 @@
+{
+  "publication": "notice-opening-sheet",
+  "expected_cursor": 0,
+  "changes": [
+    {
+      "id": "notice-001",
+      "kind": "notice",
+      "op": "put",
+      "body": {
+        "label": "考点普通考生补交通知第三版",
+        "text": "普通考生可补交原件核验单\n报到凭条须保留至考试结束",
+        "scope": "beacon-campus",
+        "attributes": {
+          "exam_type": "building-tech",
+          "candidate_tracks": [
+            "ordinary",
+            "enterprise-sponsored"
+          ],
+          "phase": "supplement",
+          "submission_deadline": "2030-06-05T15:45:00Z",
+          "notice_revision": 3
+        },
+        "terms": [
+          "补交"
+        ],
+        "groups": [
+          "notice-desk"
+        ]
+      }
+    },
+    {
+      "id": "notice-004",
+      "kind": "notice",
+      "op": "put",
+      "body": {
+        "label": "考点普通考生补交通知第三版 / exception",
+        "text": "普通考生可补交原件核验单\n报到凭条须保留至考试结束",
+        "scope": "beacon-campus",
+        "attributes": {
+          "exam_type": "building-tech",
+          "candidate_tracks": [
+            "ordinary",
+            "enterprise-sponsored"
+          ],
+          "phase": "initial",
+          "submission_deadline": "2030-06-05T15:45:00Z",
+          "notice_revision": 3
+        },
+        "terms": [
+          "补交"
+        ]
+      }
+    },
+    {
+      "id": "notice-010",
+      "kind": "notice",
+      "op": "put",
+      "body": {
+        "label": "考点普通考生补交通知第三版 / affiliate only",
+        "text": "普通考生可补交原件核验单\n报到凭条须保留至考试结束",
+        "scope": "beacon-campus",
+        "attributes": {
+          "exam_type": "building-tech",
+          "candidate_tracks": [
+            "ordinary",
+            "enterprise-sponsored"
+          ],
+          "phase": "supplement",
+          "submission_deadline": "2030-06-05T15:45:00Z",
+          "notice_revision": 3
+        },
+        "groups": [
+          "regional-supervisor"
+        ]
+      }
+    },
+    {
+      "id": "notice-018",
+      "kind": "notice",
+      "op": "put",
+      "body": {
+        "label": "考点普通考生补交通知第三版 / next schedule",
+        "text": "普通考生可补交原件核验单\n报到凭条须保留至考试结束",
+        "scope": "beacon-campus",
+        "attributes": {
+          "exam_type": "building-tech",
+          "candidate_tracks": [
+            "ordinary",
+            "enterprise-sponsored"
+          ],
+          "phase": "supplement",
+          "submission_deadline": "2030-06-05T15:45:00Z",
+          "notice_revision": 3
+        },
+        "valid_from": "2030-06-07T09:00:00Z"
+      }
+    },
+    {
+      "id": "notice-025",
+      "kind": "notice",
+      "op": "put",
+      "body": {
+        "label": "考点普通考生补交通知第三版 / previous schedule",
+        "text": "普通考生可补交原件核验单\n报到凭条须保留至考试结束",
+        "scope": "beacon-campus",
+        "attributes": {
+          "exam_type": "building-tech",
+          "candidate_tracks": [
+            "ordinary",
+            "enterprise-sponsored"
+          ],
+          "phase": "supplement",
+          "submission_deadline": "2030-06-05T15:45:00Z",
+          "notice_revision": 3
+        },
+        "valid_until": "2030-06-05T13:58:00Z"
+      }
+    },
+    {
+      "id": "notice-031",
+      "kind": "notice",
+      "op": "put",
+      "body": {
+        "label": "考点普通考生补交通知第三版 / neighboring region",
+        "text": "普通考生可补交原件核验单\n报到凭条须保留至考试结束",
+        "scope": "separate-branch",
+        "attributes": {
+          "exam_type": "building-tech",
+          "candidate_tracks": [
+            "ordinary",
+            "enterprise-sponsored"
+          ],
+          "phase": "supplement",
+          "submission_deadline": "2030-06-05T15:45:00Z",
+          "notice_revision": 3
+        }
+      }
+    }
+  ]
+}
