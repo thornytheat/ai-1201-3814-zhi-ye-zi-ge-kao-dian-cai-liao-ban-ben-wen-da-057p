@@ -9,6 +9,8 @@ from .materials_retrieval.service import recall_channel_receipt, retrieve
 from .invigilator_scope.service import duty_review, evaluate
 from .evidence_snippets.contracts import Principal
 from .evidence_snippets.service import approval_deadline, choose, decision_envelope, review_offer, verify_handover
+from .candidate_statement.service import statement as candidate_statement
+from .duty_access import service as duty_access
 from .exam_support_book import service as journal
 
 
@@ -42,10 +44,11 @@ class Desk:
             raise InputProblem('clock_override_requires_operator', 'at')
         with self.editions.connection(write=True) as con:
             view = self.editions.view(con, request.at, request.scope)
-            identity, prior = journal.check_replay(con, request, principal, view, payload)
+            epoch = duty_access.observe(con, request.scope, principal.subject, principal.groups, request.at)
+            identity, prior = journal.check_replay(con, request, principal, view, payload, epoch)
             if prior is not None:
                 return prior
-            context, mode = journal.context_from(con, request, principal, view)
+            context, mode = journal.context_from(con, request, principal, view, epoch)
             followup = request.text.casefold().startswith(('what about', 'and ', '那', '还有'))
             inherited = context if followup else None
             if inherited:
@@ -62,8 +65,10 @@ class Desk:
             decision['handover'] = review_offer(chosen, request)
             decision['handover_check'] = verify_handover(decision)
             decision['decision_window'] = approval_deadline(decision)
-            journal.save_context(con, request, principal, view, decision, inherited)
-            return journal.file_receipt(con, decision, request, principal, view, payload, identity)
+            decision['candidate_statement'] = candidate_statement(request, view)
+            decision['authorization_epoch'] = epoch
+            journal.save_context(con, request, principal, view, decision, inherited, epoch)
+            return journal.file_receipt(con, decision, request, principal, view, payload, identity, epoch)
 
     def receipt(self, ticket, scope, principal, *, clock=None):
         key(scope, 'center')
@@ -71,7 +76,8 @@ class Desk:
         with self.editions.connection() as con:
             moment = clock or datetime.now(timezone.utc)
             view = self.editions.view(con, moment, scope)
-            saved = journal.open_receipt(con, ticket, principal, view)
+            epoch = duty_access.current(con, scope, principal.subject, principal.groups)
+            saved = journal.open_receipt(con, ticket, principal, view, epoch)
             if saved is None or saved['center'] != scope or journal.potential_expiry(saved, moment):
                 raise InputProblem('unknown_or_invalidated_receipt', 'receipt')
             return saved
@@ -80,7 +86,8 @@ class Desk:
         key(scope, 'center')
         with self.editions.connection() as con:
             view = self.editions.view(con, datetime.now(timezone.utc), scope)
-            return journal.summarize(con, principal, scope, view)
+            epoch = duty_access.current(con, scope, principal.subject, principal.groups)
+            return journal.summarize(con, principal, scope, view, epoch)
 
     def seed(self, data_dir):
         source = Path(data_dir) / 'notice-opening.json'
@@ -97,7 +104,8 @@ class Desk:
         moment = clock or datetime.now(timezone.utc)
         with self.editions.connection(write=True) as con:
             view = self.editions.view(con, moment, scope)
-            return journal.register_handover(con, ticket, payload['choice'], scope, view, principal, moment)
+            epoch = duty_access.current(con, scope, principal.subject, principal.groups)
+            return journal.register_handover(con, ticket, payload['choice'], scope, view, principal, moment, epoch)
 
 
 

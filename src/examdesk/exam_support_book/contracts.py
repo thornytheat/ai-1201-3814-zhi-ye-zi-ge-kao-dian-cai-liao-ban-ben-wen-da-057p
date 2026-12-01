@@ -32,5 +32,5 @@ def same_edition(row, view):
     return row['generation'] == view.generation and row['cursor'] == view.cursor and row['safety_epoch'] == view.safety_epoch
 
 
-def same_principal(row, principal):
-    return row['subject'] == principal.subject and row['audience'] == audience_signature(principal.groups)
+def same_principal(row, principal, audience):
+    return row['subject'] == principal.subject and row['audience'] == audience
